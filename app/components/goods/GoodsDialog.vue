@@ -1,5 +1,14 @@
 <script setup lang="ts">
 const showModal = defineModel<boolean>();
+
+type GoodsStatus = "active" | "draft" | "archived";
+
+const statusOptions: { label: string; value: GoodsStatus }[] = [
+  { label: "В наличии", value: "active" },
+  { label: "Заканчивается", value: "draft" },
+  { label: "Нет в наличии", value: "archived" },
+];
+const status = ref<GoodsStatus | null>(null);
 </script>
 
 <template>
@@ -23,7 +32,12 @@ const showModal = defineModel<boolean>();
 
         <BaseField label="Остаток" />
 
-        <n-form-item label="Статус"><n-select /> </n-form-item>
+        <BaseSelectField
+          v-model="status"
+          label="Статус"
+          placeholder="Выберите статус"
+          :options="statusOptions"
+        />
       </n-form>
 
       <template #footer>
