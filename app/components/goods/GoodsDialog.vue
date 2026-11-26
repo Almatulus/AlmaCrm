@@ -15,11 +15,12 @@ const showModal = defineModel<boolean>();
       <n-form>
         <BaseField label="Наименование" placeholder="Legacy black" />
 
-        <n-form-item label="Стоимость"
-          ><n-input-number label="Цена">
-            <template #suffix> ₸ </template>
-          </n-input-number>
-        </n-form-item>
+        <BaseNumberField
+          label="Стоимость"
+          placeholder="Введите стоимость"
+          suffix="₸"
+          :min="0"
+        />
 
         <BaseField label="Остаток" />
 
