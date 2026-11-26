@@ -211,16 +211,15 @@ const lowStock = computed(
   () => products.filter((p) => p.stock > 0 && p.stock <= 5).length,
 );
 const outOfStock = computed(() => products.filter((p) => p.stock === 0).length);
+
+const showModal = ref(false);
 </script>
 
 <template>
+  <GoodsDialog v-model="showModal" />
   <div class="flex min-h-full flex-col gap-6">
     <AppPageHeader title="Список товаров" subtitle="Управление списком товаров">
-      <BaseButton
-        type="primary"
-        icon="add"
-        @click="console.log('Добавить товар')"
-      >
+      <BaseButton type="primary" icon="add" @click="showModal = true">
         Добавить товар
       </BaseButton>
     </AppPageHeader>
