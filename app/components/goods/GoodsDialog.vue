@@ -1,13 +1,6 @@
 <script setup lang="ts">
 const showModal = defineModel<boolean>();
 
-type GoodsStatus = "active" | "draft" | "archived";
-
-const statusOptions: { label: string; value: GoodsStatus }[] = [
-  { label: "В наличии", value: "active" },
-  { label: "Заканчивается", value: "draft" },
-  { label: "Нет в наличии", value: "archived" },
-];
 const status = ref<GoodsStatus | null>(null);
 </script>
 
@@ -37,7 +30,7 @@ const status = ref<GoodsStatus | null>(null);
           v-model="status"
           label="Статус"
           placeholder="Выберите статус"
-          :options="statusOptions"
+          :options="goodsStatusOptions"
         />
       </n-form>
 
