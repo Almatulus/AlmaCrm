@@ -20,6 +20,9 @@ const model = defineModel<string>();
       show-password-on="click"
       clearable
     >
+      <template v-if="$slots.prefix" #prefix>
+        <slot name="prefix" />
+      </template>
       <template #password-visible-icon>
         <n-icon :size="16" :component="GlassesOutline" />
       </template>

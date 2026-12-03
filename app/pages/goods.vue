@@ -16,7 +16,7 @@ interface Product {
   category: string;
   price: number;
   stock: number;
-  status: "В наличии" | "Заканчивается" | "Нет в наличии";
+  status: GoodsStatus;
 }
 
 const products: Product[] = [
@@ -27,7 +27,7 @@ const products: Product[] = [
     category: "Электроника",
     price: 24990,
     stock: 24,
-    status: "В наличии",
+    status: "in_stock",
   },
   {
     id: 2,
@@ -36,7 +36,7 @@ const products: Product[] = [
     category: "Аксессуары",
     price: 18990,
     stock: 5,
-    status: "Заканчивается",
+    status: "low_stock",
   },
   {
     id: 3,
@@ -45,7 +45,7 @@ const products: Product[] = [
     category: "Аксессуары",
     price: 2990,
     stock: 0,
-    status: "Нет в наличии",
+    status: "out_of_stock",
   },
   {
     id: 4,
@@ -54,7 +54,7 @@ const products: Product[] = [
     category: "Периферия",
     price: 8990,
     stock: 18,
-    status: "В наличии",
+    status: "in_stock",
   },
   {
     id: 5,
@@ -63,12 +63,12 @@ const products: Product[] = [
     category: "Накопители",
     price: 42990,
     stock: 3,
-    status: "Заканчивается",
+    status: "low_stock",
   },
 ];
 
 const search = ref("");
-const selectedStatus = ref<string | null>(null);
+const selectedStatus = ref<GoodsStatus | null>(null);
 
 const filteredProducts = computed(() =>
   products.filter((product) => {
@@ -88,12 +88,6 @@ const filteredProducts = computed(() =>
 
 const formatPrice = (price: number) =>
   new Intl.NumberFormat("ru-RU").format(price) + " ₸";
-
-const statusType = (status: Product["status"]) => {
-  if (status === "В наличии") return "success";
-  if (status === "Заканчивается") return "warning";
-  return "error";
-};
 
 const columns: DataTableColumns<Product> = [
   {
@@ -157,11 +151,11 @@ const columns: DataTableColumns<Product> = [
       return h(
         NTag,
         {
-          type: statusType(row.status),
+          type: GOODS_STATUS[row.status].tagType,
           bordered: false,
           round: true,
         },
-        { default: () => row.status },
+        { default: () => GOODS_STATUS[row.status].label },
       );
     },
   },
@@ -234,59 +228,36 @@ const showModal = ref(false);
     </div>
 
     <!-- Таблица товаров -->
-    <n-card :bordered="false" class="rounded-xl shadow-sm">
-      <div
-        class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
-      >
-        <div>
-          <h2 class="text-base font-semibold text-gray-800">Все товары</h2>
-          <p class="mt-1 text-sm text-gray-500">
-            Найдено: {{ filteredProducts.length }}
-          </p>
-        </div>
+    <BaseTable
+      title="Все товары"
+      :subtitle="`Найдено: ${filteredProducts.length}`"
+      :columns="columns"
+      :data="filteredProducts"
+      empty-text="Товары не найдены"
+      :pagination="{ pageSize: 10 }"
+      :scroll-x="850"
+    >
+      <template #actions>
+        <BaseField
+          v-model="search"
+          placeholder="Поиск товаров..."
+          class="sm:w-64"
+          :show-feedback="false"
+        >
+          <template #prefix>
+            <SearchOutline class="h-4 w-4 text-gray-400" />
+          </template>
+        </BaseField>
 
-        <div class="flex flex-col gap-3 sm:flex-row">
-          <n-input
-            v-model:value="search"
-            clearable
-            placeholder="Поиск товаров..."
-            class="sm:w-64"
-          >
-            <template #prefix>
-              <SearchOutline class="h-4 w-4 text-gray-400" />
-            </template>
-          </n-input>
-
-          <n-select
-            v-model:value="selectedStatus"
-            clearable
-            placeholder="Все статусы"
-            class="sm:w-48"
-            :options="[
-              { label: 'В наличии', value: 'В наличии' },
-              { label: 'Заканчивается', value: 'Заканчивается' },
-              { label: 'Нет в наличии', value: 'Нет в наличии' },
-            ]"
-          />
-        </div>
-      </div>
-
-      <n-data-table
-        :columns="columns"
-        :data="filteredProducts"
-        :row-key="(row: Product) => row.id"
-        :pagination="{ pageSize: 10 }"
-        :bordered="false"
-        :single-line="false"
-        :scroll-x="850"
-      />
-
-      <div
-        v-if="filteredProducts.length === 0"
-        class="py-8 text-center text-sm text-gray-500"
-      >
-        Товары не найдены
-      </div>
-    </n-card>
+        <BaseSelectField
+          v-model="selectedStatus"
+          placeholder="Все статусы"
+          class="sm:w-48"
+          clearable
+          :options="goodsStatusOptions"
+          :show-feedback="false"
+        />
+      </template>
+    </BaseTable>
   </div>
 </template>
