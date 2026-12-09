@@ -4,6 +4,7 @@ import {
   LogIn,
   AddOutline,
   CubeOutline,
+  SearchOutline,
 } from "@vicons/ionicons5";
 
 export type IconName = keyof typeof icons;
@@ -14,4 +15,5 @@ export const icons = {
   login: LogIn,
   add: AddOutline,
   cube: CubeOutline,
+  search: SearchOutline,
 };

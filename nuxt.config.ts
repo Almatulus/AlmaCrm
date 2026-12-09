@@ -23,5 +23,5 @@ export default defineNuxtConfig({
     },
   },
 
-  modules: ["@nuxtjs/tailwindcss", "nuxtjs-naive-ui"],
+  modules: ["@nuxtjs/tailwindcss", "nuxtjs-naive-ui", "@pinia/nuxt"],
 });

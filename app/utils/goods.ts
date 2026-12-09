@@ -1,5 +1,3 @@
-export type GoodsStatus = "in_stock" | "low_stock" | "out_of_stock";
-
 export const GOODS_STATUS: Record<
   GoodsStatus,
   { label: string; tagType: "success" | "warning" | "error" }
