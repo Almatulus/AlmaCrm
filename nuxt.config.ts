@@ -23,5 +23,11 @@ export default defineNuxtConfig({
     },
   },
 
+  runtimeConfig: {
+    public: {
+      apiBase: "http://localhost:4000/api",
+    },
+  },
+
   modules: ["@nuxtjs/tailwindcss", "nuxtjs-naive-ui", "@pinia/nuxt"],
 });

@@ -16,6 +16,8 @@ const columns = useGoodsColumns({
   onEdit: (product) => openEditDialog(product),
   onDelete: (product) => store.removeProduct(product.id),
 });
+
+await callOnce("goods", () => store.fetchProducts(), { mode: "navigation" });
 </script>
 
 <template>
