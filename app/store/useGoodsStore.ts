@@ -2,6 +2,7 @@ export const useGoodsStore = defineStore("goods", () => {
   const { apiBase } = useRuntimeConfig().public;
 
   const products = ref<Product[]>([]);
+  const current = ref<Product | null>();
 
   const loading = ref(false);
   const search = ref("");
@@ -19,6 +20,23 @@ export const useGoodsStore = defineStore("goods", () => {
     } catch (e) {
       console.error(e);
       error.value = "Не удалось загрузить товары";
+    } finally {
+      loading.value = false;
+    }
+  }
+
+  async function getProductById(id: number) {
+    current.value = null;
+    error.value = null;
+    loading.value = true;
+
+    try {
+      current.value = await $fetch<Product>(`/products/${id}`, {
+        baseURL: apiBase,
+      });
+    } catch (e) {
+      console.error(e);
+      error.value = "Не удалось загрузить товар";
     } finally {
       loading.value = false;
     }
@@ -52,12 +70,15 @@ export const useGoodsStore = defineStore("goods", () => {
 
   return {
     products,
+    current,
     loading,
     search,
     status,
     filteredProducts,
     stats,
+    error,
     removeProduct,
     fetchProducts,
+    getProductById,
   };
 });

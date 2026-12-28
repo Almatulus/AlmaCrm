@@ -1,6 +1,7 @@
 import type { DataTableColumns } from "naive-ui";
 import { NTag, NDropdown, NButton } from "naive-ui";
 import { CubeOutline, EllipsisHorizontal } from "@vicons/ionicons5";
+import { NuxtLink } from "#components";
 
 interface Handlers {
   onEdit: (product: Product) => void;
@@ -27,7 +28,14 @@ export function useGoodsColumns({
             [h(CubeOutline, { class: "h-5 w-5" })],
           ),
           h("div", { class: "min-w-0" }, [
-            h("div", { class: "font-medium text-gray-800" }, row.name),
+            h(
+              NuxtLink,
+              {
+                to: `/products/${row.id}`,
+                class: "font-medium text-gray-800 hover:text-purple-600",
+              },
+              () => row.name,
+            ),
             h("div", { class: "mt-1 text-xs text-gray-400" }, row.sku),
           ]),
         ]);

@@ -7,18 +7,7 @@ defineProps<{
 
 const route = useRoute();
 
-const activeKey = computed(() => {
-  const paths: Record<string, string> = {
-    "/": "home",
-    "/employees": "employees",
-    "/goods": "goods",
-    "/reports": "reports",
-    "/statistics": "statistics",
-    "/channels": "channels",
-  };
-
-  return paths[route.path] ?? "home";
-});
+const activeKey = computed(() => route.path.split("/")[1] || "home");
 </script>
 
 <template>
