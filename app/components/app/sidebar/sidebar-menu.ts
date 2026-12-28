@@ -29,8 +29,8 @@ export const menuOptions: MenuOption[] = [
     icon: renderIcon(PeopleOutline),
   },
   {
-    label: () => h(NuxtLink, { to: "/goods" }, () => "Товары"),
-    key: "goods",
+    label: () => h(NuxtLink, { to: "/products" }, () => "Товары"),
+    key: "products",
     icon: renderIcon(CubeOutline),
   },
   {
