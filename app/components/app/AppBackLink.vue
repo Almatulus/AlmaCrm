@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { ArrowBackOutline } from "@vicons/ionicons5";
-
 defineProps<{
   to: string;
 }>();

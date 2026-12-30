@@ -14,13 +14,13 @@ await callOnce(`product-${id}`, () => store.getProductById(id), {
   mode: "navigation",
 });
 
-// if (store.error) {
-//   throw createError({
-//     statusCode: store.errorStatus ?? 500,
-//     message: store.error,
-//     fatal: true,
-//   });
-// }
+if (store.error) {
+  throw createError({
+    statusCode: store.errorStatus ?? 500,
+    message: store.error,
+    fatal: true,
+  });
+}
 
 const STATUS_VIEW: Record<GoodsStatus, { hint: string; stockClass: string }> = {
   in_stock: {

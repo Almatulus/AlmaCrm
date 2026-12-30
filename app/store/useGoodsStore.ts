@@ -8,10 +8,13 @@ export const useGoodsStore = defineStore("goods", () => {
   const search = ref("");
   const status = ref<GoodsStatus | null>(null);
   const error = ref<string | null>(null);
+  const errorStatus = ref<number | null>(null);
 
   async function fetchProducts() {
     loading.value = true;
     error.value = null;
+    errorStatus.value = null;
+    current.value = null;
 
     try {
       products.value = await $fetch<Product[]>("/products", {
@@ -36,7 +39,10 @@ export const useGoodsStore = defineStore("goods", () => {
       });
     } catch (e) {
       console.error(e);
-      error.value = "Не удалось загрузить товар";
+      error.value =
+        errorStatus.value === 404
+          ? "Товар не найден"
+          : "Не удалось загрузить товар";
     } finally {
       loading.value = false;
     }
@@ -77,6 +83,7 @@ export const useGoodsStore = defineStore("goods", () => {
     filteredProducts,
     stats,
     error,
+    errorStatus,
     removeProduct,
     fetchProducts,
     getProductById,
