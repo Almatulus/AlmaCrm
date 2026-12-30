@@ -8,4 +8,6 @@ export interface Product {
   price: number;
   stock: number;
   status: GoodsStatus;
+  /** Ссылка на фото. Бэкенд её пока не отдаёт. */
+  image?: string | null;
 }
