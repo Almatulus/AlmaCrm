@@ -5,6 +5,7 @@ import {
   AddOutline,
   CubeOutline,
   SearchOutline,
+  ArrowBackOutline,
 } from "@vicons/ionicons5";
 
 export type IconName = keyof typeof icons;
@@ -16,4 +17,5 @@ export const icons = {
   add: AddOutline,
   cube: CubeOutline,
   search: SearchOutline,
+  back: ArrowBackOutline,
 };

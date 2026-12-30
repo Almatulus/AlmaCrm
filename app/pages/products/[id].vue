@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ArrowBackOutline } from "@vicons/ionicons5";
 import { useGoodsStore } from "~/store/useGoodsStore";
 
 definePageMeta({
@@ -63,13 +62,7 @@ const details = computed(() =>
 
 <template>
   <div v-if="product" class="flex flex-col gap-6">
-    <NuxtLink
-      to="/products"
-      class="inline-flex items-center gap-2 self-start text-sm text-gray-500 transition-colors hover:text-purple-600"
-    >
-      <n-icon :size="18" :component="ArrowBackOutline" />
-      Все товары
-    </NuxtLink>
+    <AppBackLink to="/products">Все товары</AppBackLink>
 
     <n-card :bordered="false" class="rounded-xl shadow-sm">
       <div
